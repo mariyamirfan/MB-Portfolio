@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #060608;
+  --color-graphite: #101115;
+  --color-graphite-elevated: #171920;
+  --color-silver: #c9ced8;
+  --color-silver-muted: #8b92a1;
+  --color-accent-sage: #7ec4b2;
+}
+
+@layer base {
+  html {
+    background-color: #060608;
+    color: #f3f4f7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: #060608;
+    color: #f3f4f7;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #7ec4b2;
+    outline-offset: 3px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+}
+
+.editorial-silver-text {
+  background: linear-gradient(180deg, #ffffff 0%, #e7e9f0 52%, #a2a8b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes scrollLinePulse {
+  0%, 100% {
+    transform: translateY(-25%);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(35%);
+    opacity: 0.9;
+  }
+}
+
+.animate-scroll-line {
+  animation: scrollLinePulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-line {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* Custom Vertical Browser Scrollbar (Desktop & Fine-Pointer Devices) */
+@media (hover: hover) and (pointer: fine) {
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #8f96a6 #07080b;
+    }
+  }
+
+  html::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  html::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: linear-gradient(180deg, #060608 0%, #090b10 50%, #060608 100%);
+    border-left: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      180deg,
+      #7c8393 0%,
+      #aeb5c4 38%,
+      #8b92a1 72%,
+      #6b7282 100%
+    );
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+    min-height: 48px;
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+      180deg,
+      #b5bccb 0%,
+      #e6eaf2 42%,
+      #c9ced8 76%,
+      #9ea5b5 100%
+    );
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  html::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(
+      180deg,
+      #d6dce8 0%,
+      #f5f7fb 45%,
+      #dce1ec 80%,
+      #aeb5c4 100%
+    );
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  html::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
